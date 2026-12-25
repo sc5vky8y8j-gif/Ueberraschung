@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Candlelight Einladung</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--rot:#a5142c;--tief:#3d0713;--creme:#fff0d2;--licht:#ffc861}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--tief);color:var(--creme);font:17px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+h1,h2{font:400 clamp(34px,9vw,52px)/1.08 Limelight,Georgia,serif;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+button{font:600 17px Figtree,system-ui,sans-serif;min-height:48px;padding:12px 26px;border:0;border-radius:99px;background:var(--creme);color:#5c0a1a;cursor:pointer}
+button:focus-visible{outline:3px solid var(--licht);outline-offset:4px}
+main{position:relative;height:100%;overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<style>
+.zelt{position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,#ffc86155,transparent 55%),repeating-conic-gradient(from 0deg at 50% -8%,#7d1024 0 7deg,#5a0a1a 7deg 14deg)}
+.boden{position:absolute;left:-20%;right:-20%;bottom:-16%;height:36%;border-radius:50%;background:radial-gradient(ellipse at 50% 20%,#d9803c,#6d1b1b 70%);border-top:10px solid #d9a441}
+.karte{position:absolute;inset:0 0 27%;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px max(24px,calc(50% - 300px));opacity:0;transform:translateY(18px);transition:opacity 1.2s 1.1s,transform 1.2s 1.1s;visibility:hidden}
+.karte p{margin:0;font-size:19px}
+.offen .karte{opacity:1;transform:none;visibility:visible}
+.karte button{background:none;color:var(--creme);box-shadow:inset 0 0 0 1.5px #fff0d299}
+.lampen{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around}
+.lampen i{width:12px;height:12px;border-radius:50%;background:#ffe2a3;box-shadow:0 0 14px 4px #ffc86188}
+</style>
+<div class="zelt"></div><div class="boden"></div><div class="lampen" id="lampen"></div>
+<section class="karte" id="karte" aria-live="polite">
+<p id="anrede"></p>
+<h2>Hiermit laden wir dich zum Candlelight vom Zirkus Knie ein</h2>
+<p>Das Datum darfst du dir aussuchen.</p>
+<button id="nochmal">Nochmals ansehen</button>
+</section>
+
+<style>
+.vorhang{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#6b0c1d 0,#b31831 26px,#8d1226 44px,#6b0c1d 58px);transition:transform 2.8s cubic-bezier(.6,0,.2,1);border-bottom:14px solid #d9a441}
+.l{left:0;transform-origin:left}.r{right:0;transform-origin:right}
+.offen .l,.offen .r{transform:scaleX(.1)}
+.dunkel{position:absolute;inset:0;background:#1c0208;opacity:.72;transition:opacity 3s;pointer-events:none}
+.an .dunkel{opacity:0}
+.start{position:absolute;inset:0 0 27%;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:24px;transition:opacity .6s}
+.start p{margin:0;font-size:19px}
+.an .start{opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+</style>
+<div class="vorhang l"></div><div class="vorhang r"></div><div class="dunkel"></div>
+<section class="start" id="start">
+<h1 id="hallo">Hallo!</h1>
+<p>Hier wartet eine Überraschung auf dich.</p>
+<button id="los">Kerzen anzünden</button>
+</section>
+
+<style>
+.kerzen{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:flex-end;padding:0 3%;pointer-events:none}
+.kerze{position:relative;width:min(9.5%,54px);background:linear-gradient(90deg,#fff3da,#f0d5a4 60%,#c79a63);border-radius:7px 7px 0 0}
+.kerze::before{content:"";position:absolute;left:calc(50% - 1px);top:-9px;width:2px;height:10px;background:#2a1010}
+.schein{position:absolute;left:50%;top:-24px;width:200px;height:200px;margin:-100px;background:radial-gradient(circle,#ffc86180,transparent 65%);opacity:0;transition:opacity .9s var(--d)}
+.flamme{position:absolute;left:calc(50% - 8px);top:-38px;width:16px;height:32px;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 78%,#fffbe8 18%,#ffc861 52%,#f27a1f);transform:scale(0);transform-origin:50% 100%;transition:transform .5s var(--d)}
+.an .schein{opacity:1}.an .flamme{transform:scale(1)}
+.flamme b{display:none}
+.kerze span{position:absolute;inset:0;transform-origin:50% 0;animation:flackern 1.7s var(--d) infinite alternate ease-in-out}
+@keyframes flackern{0%{transform:skewX(-3deg)}40%{transform:skewX(2deg)}70%{transform:skewX(-1deg)}100%{transform:skewX(4deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<div class="kerzen" id="kerzen" aria-hidden="true"></div>
+</main>
+<script>
+{
+// 1) Namen: der Teil nach dem # im Link bestimmt, wer begrüsst wird
+const namen = { dyani: 'Dyani', neyla: 'Neyla' };
+const $ = id => document.getElementById(id);
+const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function begruessen() {
+  const name = namen[location.hash.slice(1).toLowerCase()];
+  $('hallo').textContent = name ? `Hallo ${name}!` : 'Hallo!';
+  $('anrede').textContent = name ? `Liebe ${name}` : 'Für dich';
+}
+begruessen();
+addEventListener('hashchange', begruessen);
+
+// 2) Kerzen und Lampen zeichnen: eine Zahl pro Kerze = ihre Höhe
+const hoehen = [15, 10, 18, 12, 8, 13, 19, 11, 16];
+$('kerzen').innerHTML = hoehen.map((h, i) =>
+  `<div class="kerze" style="height:${h}vh;--d:${i * 0.22}s"><div class="schein"></div><span><div class="flamme"></div></span></div>`).join('');
+$('lampen').innerHTML = '<i></i>'.repeat(9);
+
+// 3) Musik: kleine eigene Spieluhr-Melodie
+let ton;
+function musik() {
+  try {
+    ton = new (window.AudioContext || window.webkitAudioContext)();
+    const noten = [523, 659, 784, 1047, 784, 659, 587, 698, 880, 1175, 880, 698, 659, 784, 988, 1319, 1175, 988, 1047];
+    noten.forEach((hz, i) => {
+      const t = ton.currentTime + 0.1 + i * 0.32;
+      const o = ton.createOscillator(), g = ton.createGain();
+      o.type = 'triangle'; o.frequency.value = hz;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.13, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 1.3);
+      o.connect(g).connect(ton.destination);
+      o.start(t); o.stop(t + 1.4);
+    });
+  } catch { /* ohne Ton geht es auch */ }
+}
+
+// 4) Ablauf: Kerzen an, dann Vorhang auf
+let uhr;
+$('los').addEventListener('click', () => {
+  musik();
+  document.body.classList.add('an');
+  uhr = setTimeout(() => document.body.classList.add('offen'), ruhig ? 0 : 2700);
+});
+$('nochmal').addEventListener('click', () => {
+  clearTimeout(uhr); ton?.close();
+  document.body.classList.remove('an', 'offen');
+});
+}
+</script>
+</body>
+</html>
